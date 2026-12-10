@@ -111,9 +111,9 @@ class InventoryFile:
 
         decompressed_content = zlib.decompress(compressed)
         for line in decompressed_content.decode().splitlines():
-            # be careful to handle names with embedded spaces correctly
+            # Match the name greedily so numbers inside it aren't taken as the priority.
             m = re.match(
-                r'(.+?)\s+(\S+)\s+(-?\d+)\s+?(\S*)\s+(.*)',
+                r'(.+)\s+(\S+)\s+(-?\d+)\s+?(\S*)\s+(.*)',
                 line.rstrip(),
                 flags=re.VERBOSE,
             )

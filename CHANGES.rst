@@ -16,6 +16,8 @@ Features added
 Bugs fixed
 ----------
 
+* #9292: Fix intersphinx inventory parsing for term names ending in numbers.
+  Patch by ImmortalWhiteIsBack
 * #14797: Add missing hyphen to CVE and CWE role formats.
   Patch by Hugo van Kemenade
 * #14822: LaTeX: duplicate destination warnings for wrapped long

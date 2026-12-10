@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import zlib
 from typing import TYPE_CHECKING
 
 import pytest
@@ -58,6 +59,21 @@ def test_read_inventory_v2() -> None:
     assert inv['std:term', 'a term'].uri == '/util/glossary.html#term-a-term'
     assert inv['std:term', 'a term including:colon'].uri == (
         '/util/glossary.html#term-a-term-including-colon'
+    )
+
+
+def test_read_inventory_v2_term_ending_in_number() -> None:
+    inventory = b"""# Sphinx inventory version 2
+# Project: test
+# Version: 1
+# The remainder of this file is compressed with zlib.
+""" + zlib.compress(
+        b'Open Energy Phase 3 std:term -1 glossary.html#term-Open-Energy-Phase-3 -\n',
+    )
+    inv = InventoryFile.loads(inventory, uri='/util')
+
+    assert inv['std:term', 'Open Energy Phase 3'].uri == (
+        '/util/glossary.html#term-Open-Energy-Phase-3'
     )
 
 
